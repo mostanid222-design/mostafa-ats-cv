@@ -4037,5 +4037,359 @@
 })();
 </script>
 
+
+<!-- MOSTAFA UNIFIED SUITE WIDGET (Clicks + Live Visitors + Voice TTS + Offline PWA + Admin Sync) -->
+<style id="ms-suite-styles">
+  .ms-no-print { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; direction: rtl; }
+  @media print { .ms-no-print { display: none !important; } }
+  #ms-broadcast-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 99990;
+    background: linear-gradient(90deg, #065f46, #047857); color: #fff;
+    padding: 8px 16px; font-size: 13px; font-weight: 700;
+    display: none; align-items: center; justify-content: center; gap: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.3);
+  }
+  #ms-broadcast-bar.ms-urgent { background: linear-gradient(90deg, #b45309, #d97706); }
+  #ms-broadcast-bar.ms-jobs { background: linear-gradient(90deg, #0369a1, #0284c7); }
+  #ms-broadcast-close { background: rgba(255,255,255,.2); border: 0; color: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; font-weight: 800; }
+  #ms-dock {
+    position: fixed; bottom: 14px; left: 14px; z-index: 99980;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    background: rgba(6, 22, 36, 0.92); border: 1.5px solid #38bdf8;
+    border-radius: 999px; padding: 5px 10px; color: #f8fafc;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45); backdrop-filter: blur(10px);
+    max-width: calc(100vw - 24px);
+  }
+  .ms-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+    color: #f8fafc; border-radius: 999px; padding: 5px 10px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s;
+    white-space: nowrap;
+  }
+  .ms-pill:hover { background: rgba(255,255,255,.18); }
+  .ms-pill.ms-active { background: #38bdf8; color: #04131c; border-color: #38bdf8; }
+  .ms-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; display: inline-block; box-shadow: 0 0 8px #34d399; }
+  .ms-modal-bg {
+    position: fixed; inset: 0; z-index: 99995; background: rgba(2, 8, 20, .75);
+    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .ms-modal-bg.ms-open { display: flex; }
+  .ms-modal {
+    width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto;
+    background: #081c2c; border: 1.5px solid #38bdf8; border-radius: 22px;
+    padding: 20px; color: #f1f5f9; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+  }
+  .ms-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 10px; }
+  .ms-modal-title { font-size: 16px; font-weight: 800; margin: 0; color: #fff; }
+  .ms-close { background: rgba(255,255,255,.1); border: 0; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: 900; }
+  .ms-v-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px; }
+  .ms-btn { background: #38bdf8; color: #04131c; border: 0; border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .ms-btn-sec { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+  .ms-input { width: 100%; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 8px 10px; color: #fff; font-size: 12px; direction: ltr; box-sizing: border-box; }
+</style>
+
+<div id="ms-broadcast-bar" class="ms-no-print">
+  <span id="ms-broadcast-msg"></span>
+  <button id="ms-broadcast-close" type="button">✕</button>
+</div>
+
+<div id="ms-dock" class="ms-no-print" aria-label="شريط الأدوات الذكي">
+  <button id="ms-clicks-pill" type="button" class="ms-pill" title="إجمالي النقرات على المنصة">
+    <span>🖱️</span><span id="ms-clicks-val">640</span>
+  </button>
+  <button id="ms-visitors-pill" type="button" class="ms-pill" title="عرض من هم الزوار الآن">
+    <span class="ms-dot"></span><span>الزوار الآن:</span><strong id="ms-online-val">1</strong>
+  </button>
+  <button id="ms-voice-pill" type="button" class="ms-pill" title="الناطق الصوتي الذكي">
+    <span>🔊</span><span id="ms-voice-lbl">ناطق</span>
+  </button>
+  <button id="ms-pwa-pill" type="button" class="ms-pill" title="حالة العمل بدون إنترنت وتثبيت التطبيق" style="display:none;">
+    <span>📲</span><span id="ms-pwa-lbl">تثبيت بدون نت</span>
+  </button>
+</div>
+
+<!-- Live Visitors Modal -->
+<div id="ms-visitors-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">🟢 من هم الزوار الآن — بوابة العمل المؤسسي</h3>
+      <button type="button" class="ms-close" data-ms-close="ms-visitors-modal">✕</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;">
+      <span class="ms-pill">نقرات هذه المنصة: <strong id="ms-m-clicks">0</strong></span>
+      <span class="ms-pill">نقراتك في هذه الجلسة: <strong id="ms-m-myclicks">0</strong></span>
+      <span class="ms-pill" id="ms-offline-status">📶 جاري فحص وضع الأوفلاين...</span>
+    </div>
+    <div id="ms-visitors-list"></div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+      <a href="https://mostanid222-design.github.io/mostafa-ats-cv/admin.html" target="_blank" rel="noopener" class="ms-btn-sec">🎛️ لوحة تحكم المسؤول</a>
+      <button type="button" id="ms-toggle-fb-cfg" class="ms-btn-sec">⚡ ربط Firebase</button>
+    </div>
+    <div id="ms-fb-cfg-box" style="display:none;margin-top:10px;background:rgba(0,0,0,.25);padding:10px;border-radius:12px;">
+      <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:6px;">رابط قاعدة Firebase Realtime Database (لتفعيل الزوار الحقيقيين لحظياً):</div>
+      <div style="display:flex;gap:6px;">
+        <input id="ms-fb-input" class="ms-input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+        <button id="ms-fb-save" type="button" class="ms-btn">حفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Voice TTS Modal -->
+<div id="ms-voice-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">🔊 الناطق الصوتي الذكي (عربي / إنجليزي)</h3>
+      <button type="button" class="ms-close" data-ms-close="ms-voice-modal">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:#cbd5e1;margin:0 0 12px 0;">يعمل الناطق الصوتي مباشرة من متصفحك حتى بدون إنترنت لمساعدتك في قراءة التعليمات ومراجعة المحتوى.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      <button id="ms-read-page-btn" type="button" class="ms-btn">▶ اقرأ القسم الظاهر الآن</button>
+      <button id="ms-read-sel-btn" type="button" class="ms-btn-sec">📝 اقرأ النص المحدد</button>
+      <button id="ms-stop-voice-btn" type="button" class="ms-btn-sec">⏹ إيقاف</button>
+    </div>
+    <label style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06);padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:12px;">
+      <span>👆 وضع «انطق عند الضغط» (قراءة الأزرار والعناوين تلقائياً)</span>
+      <input id="ms-tap-speak" type="checkbox" style="width:18px;height:18px;" />
+    </label>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;">
+      <span>سرعة الصوت: <strong id="ms-rate-lbl">1.0x</strong></span>
+      <input id="ms-rate-slider" type="range" min="0.7" max="1.4" step="0.1" value="1.0" style="flex:1;" />
+    </div>
+  </div>
+</div>
+
+<script id="ms-suite-script">
+(function(){
+  if (window.__MS_SUITE_LOADED__) return;
+  window.__MS_SUITE_LOADED__ = true;
+
+  const PLATFORM = "ngo";
+  const PLATFORM_LABEL = "بوابة العمل المؤسسي";
+  const BASE_CLICKS = 640;
+  const CLICK_KEY = "ms_clicks_" + PLATFORM;
+  const FB_KEY = "mostafa_firebase_url";
+  const SID = "v_" + Math.random().toString(36).slice(2, 10);
+
+  let myClicks = 0;
+  let totalClicks = BASE_CLICKS;
+  try {
+    const saved = Number(localStorage.getItem(CLICK_KEY));
+    if (saved && saved > totalClicks) totalClicks = saved;
+  } catch(e) {}
+
+  let fbUrl = "";
+  try { fbUrl = (localStorage.getItem(FB_KEY) || "").replace(/\/+$/, ""); } catch(e) {}
+
+  const deviceLabel = /iPhone|iPad/i.test(navigator.userAgent) ? "جوال iPhone/iPad"
+    : /Android/i.test(navigator.userAgent) ? "جوال Android" : "حاسوب";
+  const tzLabel = (function(){
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Gaza"; } catch(e) { return "Palestine"; }
+  })();
+
+  let liveVisitors = [{
+    id: SID, platform: PLATFORM, section: PLATFORM_LABEL,
+    location: tzLabel.includes("Gaza") || tzLabel.includes("Hebron") ? "فلسطين (جلستك الحالية)" : tzLabel,
+    device: deviceLabel, clicks: 0, lastSeen: Date.now(), isSelf: true
+  }];
+
+  function updateUI() {
+    const cv = document.getElementById("ms-clicks-val");
+    const mc = document.getElementById("ms-m-clicks");
+    const mm = document.getElementById("ms-m-myclicks");
+    const ov = document.getElementById("ms-online-val");
+    if (cv) cv.textContent = totalClicks.toLocaleString("en-US");
+    if (mc) mc.textContent = totalClicks.toLocaleString("en-US");
+    if (mm) mm.textContent = myClicks.toLocaleString("en-US");
+    const active = liveVisitors.filter(v => (Date.now() - (v.lastSeen || 0)) < 5 * 60 * 1000);
+    if (ov) ov.textContent = Math.max(1, active.length);
+    const list = document.getElementById("ms-visitors-list");
+    if (list) {
+      const pNames = { ats: "منصة ATS", ngo: "بوابة العمل المؤسسي", grad: "الباحث الفلسطيني" };
+      list.innerHTML = (active.length ? active : liveVisitors).map(v => `
+        <div class="ms-v-row">
+          <div>
+            <span class="ms-dot"></span>
+            <strong style="margin-right:6px;">${pNames[v.platform] || v.platform}</strong>
+            <span style="color:#94a3b8;margin-right:6px;">• ${v.section || "تصفح عام"}</span>
+          </div>
+          <div style="color:#cbd5e1;font-size:11.5px;">
+            📍 ${v.location || "فلسطين"} &nbsp;|&nbsp; 💻 ${v.device || "متصفح"} &nbsp;|&nbsp; 🖱️ ${v.clicks || 0}
+          </div>
+        </div>`).join("");
+    }
+  }
+
+  function getActiveSectionName() {
+    const h = document.querySelector("h1, h2, .active");
+    return (h && h.textContent ? h.textContent.trim().slice(0, 36) : PLATFORM_LABEL);
+  }
+
+  function syncFirebase(incrementClick) {
+    if (!fbUrl || !fbUrl.startsWith("https://")) return;
+    const payload = {
+      platform: PLATFORM,
+      section: getActiveSectionName(),
+      location: tzLabel,
+      device: deviceLabel,
+      clicks: myClicks,
+      lastSeen: Date.now()
+    };
+    fetch(fbUrl + "/presence/" + SID + ".json", { method: "PUT", body: JSON.stringify(payload) }).catch(()=>{});
+    if (incrementClick) {
+      fetch(fbUrl + "/clicks/" + PLATFORM + ".json")
+        .then(r => r.json())
+        .then(n => {
+          const next = Math.max(totalClicks, (Number(n) || 0) + 1);
+          totalClicks = next;
+          try { localStorage.setItem(CLICK_KEY, String(totalClicks)); } catch(e) {}
+          updateUI();
+          return fetch(fbUrl + "/clicks/" + PLATFORM + ".json", { method: "PUT", body: JSON.stringify(next) });
+        }).catch(()=>{});
+    }
+  }
+
+  function pullFirebase() {
+    if (!fbUrl || !fbUrl.startsWith("https://")) return;
+    fetch(fbUrl + "/.json").then(r => r.json()).then(data => {
+      if (!data) return;
+      if (data.clicks && Number(data.clicks[PLATFORM]) > totalClicks) {
+        totalClicks = Number(data.clicks[PLATFORM]);
+        try { localStorage.setItem(CLICK_KEY, String(totalClicks)); } catch(e) {}
+      }
+      if (data.presence) {
+        liveVisitors = Object.entries(data.presence).map(([id, v]) => Object.assign({ id }, v));
+      }
+      if (data.config && data.config.banner && data.config.banner.active && data.config.banner.text) {
+        const bar = document.getElementById("ms-broadcast-bar");
+        const msg = document.getElementById("ms-broadcast-msg");
+        if (bar && msg) {
+          msg.textContent = "📢 " + data.config.banner.text;
+          bar.className = "ms-no-print " + (data.config.banner.type === "urgent" ? "ms-urgent" : data.config.banner.type === "jobs" ? "ms-jobs" : "");
+          bar.style.display = "flex";
+        }
+      }
+      updateUI();
+    }).catch(()=>{});
+  }
+
+  // Count every click across the platform
+  let clickDebounce = 0;
+  document.addEventListener("click", (e) => {
+    myClicks++;
+    totalClicks++;
+    try { localStorage.setItem(CLICK_KEY, String(totalClicks)); } catch(err) {}
+    liveVisitors[0].clicks = myClicks;
+    liveVisitors[0].lastSeen = Date.now();
+    updateUI();
+
+    const now = Date.now();
+    if (now - clickDebounce > 1200) {
+      clickDebounce = now;
+      syncFirebase(true);
+    }
+
+    // Tap-to-speak mode
+    const tapBox = document.getElementById("ms-tap-speak");
+    if (tapBox && tapBox.checked && !e.target.closest("#ms-dock, .ms-modal")) {
+      const el = e.target.closest("button, a, h1, h2, h3, label, [role='tab']") || e.target;
+      const txt = (el && el.innerText ? el.innerText.trim() : "").slice(0, 140);
+      if (txt) speakText(txt);
+    }
+  }, true);
+
+  // Voice TTS Engine (Arabic / English auto-detect)
+  let voiceRate = 1.0;
+  function speakText(text) {
+    if (!("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const hasArabic = /[\u0600-\u06FF]/.test(text);
+    u.lang = hasArabic ? "ar-SA" : "en-US";
+    u.rate = voiceRate;
+    const pill = document.getElementById("ms-voice-pill");
+    if (pill) pill.classList.add("ms-active");
+    u.onend = u.onerror = () => { if (pill) pill.classList.remove("ms-active"); };
+    window.speechSynthesis.speak(u);
+  }
+
+  // Modal controls
+  function openModal(id) { const m = document.getElementById(id); if (m) m.classList.add("ms-open"); }
+  function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.remove("ms-open"); }
+
+  document.getElementById("ms-visitors-pill").addEventListener("click", () => { pullFirebase(); updateUI(); openModal("ms-visitors-modal"); });
+  document.getElementById("ms-clicks-pill").addEventListener("click", () => { pullFirebase(); updateUI(); openModal("ms-visitors-modal"); });
+  document.getElementById("ms-voice-pill").addEventListener("click", () => openModal("ms-voice-modal"));
+  document.getElementById("ms-broadcast-close").addEventListener("click", () => { document.getElementById("ms-broadcast-bar").style.display = "none"; });
+
+  document.querySelectorAll("[data-ms-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.msClose)));
+  document.querySelectorAll(".ms-modal-bg").forEach(bg => bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("ms-open"); }));
+
+  document.getElementById("ms-read-page-btn").addEventListener("click", () => {
+    const parts = Array.from(document.querySelectorAll("h1, h2, h3"))
+      .filter(el => el.offsetParent !== null && !el.closest(".ms-no-print"))
+      .map(el => el.innerText.trim()).filter(Boolean).slice(0, 8);
+    speakText(parts.length ? parts.join(" . ") : PLATFORM_LABEL);
+  });
+  document.getElementById("ms-read-sel-btn").addEventListener("click", () => {
+    const sel = (window.getSelection ? window.getSelection().toString().trim() : "");
+    speakText(sel || "حدد أي نص في الصفحة أولاً ثم اضغط هنا لقراءته صوتياً.");
+  });
+  document.getElementById("ms-stop-voice-btn").addEventListener("click", () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    document.getElementById("ms-voice-pill").classList.remove("ms-active");
+  });
+  document.getElementById("ms-rate-slider").addEventListener("input", (e) => {
+    voiceRate = Number(e.target.value) || 1.0;
+    document.getElementById("ms-rate-lbl").textContent = voiceRate.toFixed(1) + "x";
+  });
+
+  // Firebase config inside modal
+  document.getElementById("ms-toggle-fb-cfg").addEventListener("click", () => {
+    const box = document.getElementById("ms-fb-cfg-box");
+    const inp = document.getElementById("ms-fb-input");
+    inp.value = fbUrl;
+    box.style.display = box.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("ms-fb-save").addEventListener("click", () => {
+    fbUrl = document.getElementById("ms-fb-input").value.trim().replace(/\/+$/, "");
+    try { localStorage.setItem(FB_KEY, fbUrl); } catch(e) {}
+    syncFirebase(false);
+    pullFirebase();
+    document.getElementById("ms-fb-cfg-box").style.display = "none";
+  });
+
+  // Offline / PWA readiness & Install button
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const pwaBtn = document.getElementById("ms-pwa-pill");
+    if (pwaBtn) pwaBtn.style.display = "inline-flex";
+  });
+  document.getElementById("ms-pwa-pill").addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch(e) {}
+    deferredPrompt = null;
+    document.getElementById("ms-pwa-pill").style.display = "none";
+  });
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.ready.then(() => {
+      const st = document.getElementById("ms-offline-status");
+      if (st) st.textContent = "✅ جاهز للعمل بدون إنترنت";
+    }).catch(()=>{});
+  }
+
+  updateUI();
+  syncFirebase(false);
+  pullFirebase();
+  setInterval(() => { syncFirebase(false); pullFirebase(); }, 25000);
+})();
+</script>
+<!-- END MOSTAFA UNIFIED SUITE WIDGET -->
+
 </body>
 </html>
