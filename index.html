@@ -10441,6 +10441,7 @@
   <button id="ms-voice-pill" type="button" class="ms-pill" title="الناطق الصوتي الذكي">
     <span>🔊</span><span id="ms-voice-lbl">ناطق</span>
   </button>
+  <button id="ms-tools-pill" type="button" class="ms-pill" title="أدوات إضافية ذكية"><span>✨</span><span>أدوات</span></button><button id="ms-share-pill" type="button" class="ms-pill" title="مشاركة المنصة عبر واتساب"><span>📤</span><span>مشاركة</span></button><button id="ms-backup-pill" type="button" class="ms-pill" title="نسخ احتياطي واستعادة بياناتك"><span>💾</span></button>
   <button id="ms-pwa-pill" type="button" class="ms-pill" title="حالة العمل بدون إنترنت وتثبيت التطبيق" style="display:none;">
     <span>📲</span><span id="ms-pwa-lbl">تثبيت بدون نت</span>
   </button>
@@ -10727,6 +10728,279 @@
 })();
 </script>
 <!-- END MOSTAFA UNIFIED SUITE WIDGET -->
+
+
+<!-- MOSTAFA POWER TOOLS v2 -->
+<style id="ms-pt-styles">
+  .ms-pt-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .ms-pt-tab { flex:1; background:rgba(255,255,255,.08); color:#e2e8f0; border:1px solid rgba(255,255,255,.15); border-radius:10px; padding:7px 10px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .ms-pt-tab.ms-pt-active { background:#10b981; color:#04131c; border-color:#10b981; }
+  #ms-pt-toast { position:fixed; bottom:70px; left:16px; z-index:99999; background:#062130; border:1.5px solid #10b981; color:#fff; padding:8px 14px; border-radius:12px; font-size:12.5px; font-weight:800; display:none; box-shadow:0 10px 25px rgba(0,0,0,.45); }
+</style>
+<div id="ms-pt-toast" class="ms-no-print"></div>
+
+<!-- Power Tools Modal -->
+<div id="ms-tools-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal" style="max-width:620px;">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">✨ أدوات إضافية — منصة السيرة الذاتية ATS</h3>
+      <button type="button" class="ms-close" data-pt-close="ms-tools-modal">✕</button>
+    </div>
+    
+<div class="ms-pt-tabs">
+  <button type="button" class="ms-pt-tab ms-pt-active" data-pt="ats-int">🎯 محاكي المقابلة</button>
+  <button type="button" class="ms-pt-tab" data-pt="ats-email">✉️ مولّد الإيميل</button>
+  <button type="button" class="ms-pt-tab" data-pt="ats-wa">💬 CV لواتساب</button>
+</div>
+
+<div id="pt-ats-int" class="ms-pt-pane">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+    <select id="ms-int-track" class="ms-input" style="flex:1;direction:rtl;">
+      <option value="meal">تنسيق مشاريع و MEAL (مؤسسات دولية)</option>
+      <option value="finance">محاسبة ومالية ومنح</option>
+      <option value="health">تمريض وصحة عامة</option>
+      <option value="edu">تدريس وتعليم وتدريب</option>
+      <option value="hr">إدارة وموارد بشرية</option>
+    </select>
+    <span class="ms-pill" id="ms-int-timer">⏱ 01:30</span>
+    <button type="button" class="ms-btn-sec" id="ms-int-start">▶ مؤقت</button>
+    <button type="button" class="ms-btn-sec" id="ms-int-reset">↺</button>
+  </div>
+  <div style="background:rgba(255,255,255,.06);border-radius:14px;padding:14px;margin-bottom:10px;">
+    <div style="font-size:11.5px;color:#5eead4;font-weight:800;margin-bottom:6px;" id="ms-int-num">السؤال 1 من 5</div>
+    <div style="font-size:15px;font-weight:800;color:#fff;line-height:1.6;" id="ms-int-q"></div>
+    <div id="ms-int-a" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.18);font-size:13px;color:#fde68a;line-height:1.6;"></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button type="button" class="ms-btn" id="ms-int-toggle-a">💡 إظهار الإجابة النموذجية</button>
+    <button type="button" class="ms-btn-sec" id="ms-int-speak">🔊 قراءة السؤال</button>
+    <button type="button" class="ms-btn-sec" id="ms-int-prev">السابق</button>
+    <button type="button" class="ms-btn-sec" id="ms-int-next">التالي</button>
+  </div>
+</div>
+
+<div id="pt-ats-email" class="ms-pt-pane" style="display:none;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+    <input id="ms-em-role" class="ms-input" style="direction:rtl;" placeholder="المسمى الوظيفي (مثال: MEAL Officer)" />
+    <input id="ms-em-org" class="ms-input" style="direction:rtl;" placeholder="اسم المؤسسة (مثال: UNRWA / Oxfam)" />
+    <input id="ms-em-name" class="ms-input" style="direction:rtl;" placeholder="اسمك الكامل" />
+    <select id="ms-em-lang" class="ms-input" style="direction:rtl;">
+      <option value="en">إنجليزي احترافي (English)</option>
+      <option value="ar">عربي رسمي</option>
+    </select>
+  </div>
+  <button type="button" class="ms-btn" id="ms-em-gen" style="width:100%;margin-bottom:8px;">✨ توليد رسالة التقديم</button>
+  <textarea id="ms-em-out" rows="6" class="ms-input" style="direction:auto;font-family:inherit;line-height:1.6;"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px;">
+    <button type="button" class="ms-btn" id="ms-em-copy">📋 نسخ الرسالة</button>
+  </div>
+</div>
+
+<div id="pt-ats-wa" class="ms-pt-pane" style="display:none;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+    <input id="ms-wa-name" class="ms-input" style="direction:rtl;" placeholder="اسمك الكامل" />
+    <input id="ms-wa-title" class="ms-input" style="direction:rtl;" placeholder="المسمى المهني" />
+    <input id="ms-wa-exp" class="ms-input" style="direction:rtl;" placeholder="سنوات الخبرة (مثال: 5 سنوات)" />
+    <input id="ms-wa-phone" class="ms-input" placeholder="رقم الجوال / واتساب" />
+  </div>
+  <input id="ms-wa-skills" class="ms-input" style="direction:rtl;margin-bottom:8px;" placeholder="أهم 3 مهارات (مثال: إدارة مشاريع، Excel، كتابة تقارير)" />
+  <button type="button" class="ms-btn" id="ms-wa-gen" style="width:100%;margin-bottom:8px;">✨ توليد نسخة واتساب</button>
+  <textarea id="ms-wa-out" rows="6" class="ms-input" style="direction:rtl;font-family:inherit;line-height:1.6;"></textarea>
+  <button type="button" class="ms-btn" id="ms-wa-copy" style="margin-top:8px;">📋 نسخ النص لواتساب</button>
+</div>
+
+  </div>
+</div>
+
+<!-- Backup / Restore Modal -->
+<div id="ms-backup-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">💾 النسخ الاحتياطي واستعادة البيانات</h3>
+      <button type="button" class="ms-close" data-pt-close="ms-backup-modal">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:#cbd5e1;margin:0 0 12px 0;">احفظ كل بياناتك المحفوظة في هذه المنصة بملف صغير على جوالك لاستعادتها لاحقاً على أي جهاز آخر.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="ms-btn" id="ms-bk-export">⬇ تنزيل نسخة احتياطية (.json)</button>
+      <label class="ms-btn-sec" style="cursor:pointer;">⬆ استعادة من ملف<input id="ms-bk-import" type="file" accept=".json" style="display:none;" /></label>
+    </div>
+  </div>
+</div>
+
+<script id="ms-power-tools-script">
+(function(){
+  if (window.__MS_POWER_TOOLS__) return;
+  window.__MS_POWER_TOOLS__ = true;
+  const LIVE_URL = "https://mostanid222-design.github.io/mostafa-ats-cv/";
+  const PLATFORM_KEY = "ats";
+  const PLATFORM_NAME = "منصة السيرة الذاتية ATS";
+
+  function ptToast(msg) {
+    const t = document.getElementById("ms-pt-toast");
+    if (!t) return;
+    t.textContent = msg; t.style.display = "block";
+    clearTimeout(t._id); t._id = setTimeout(() => { t.style.display = "none"; }, 2600);
+  }
+  function copyStr(txt, msg) {
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => ptToast(msg)).catch(() => fbCopy(txt, msg));
+    } else fbCopy(txt, msg);
+  }
+  function fbCopy(txt, msg) {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ptToast(msg); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  function speakText(text) {
+    if (!("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = /[\u0600-\u06FF]/.test(text) ? "ar-SA" : "en-US";
+    window.speechSynthesis.speak(u);
+  }
+
+  // Open/Close modals
+  document.getElementById("ms-tools-pill").addEventListener("click", () => document.getElementById("ms-tools-modal").classList.add("ms-open"));
+  document.getElementById("ms-backup-pill").addEventListener("click", () => document.getElementById("ms-backup-modal").classList.add("ms-open"));
+  document.querySelectorAll("[data-pt-close]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.ptClose).classList.remove("ms-open")));
+
+  // Smart Share button (WhatsApp + Clipboard)
+  document.getElementById("ms-share-pill").addEventListener("click", () => {
+    const msg = `جرب ${PLATFORM_NAME} — مجانية 100% وتعمل بدون إنترنت (إعداد مصطفى الشافعي):\n${LIVE_URL}`;
+    copyStr(msg, "تم نسخ رسالة المشاركة بالرابط الكامل!");
+    if (navigator.share) {
+      navigator.share({ title: PLATFORM_NAME, text: msg, url: LIVE_URL }).catch(()=>{});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+  });
+
+  // Backup Export & Import
+  document.getElementById("ms-bk-export").addEventListener("click", () => {
+    const dump = {};
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); dump[k] = localStorage.getItem(k); } } catch(e) {}
+    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `mostafa_${PLATFORM_KEY}_backup.json`; a.click();
+    ptToast("تم تنزيل النسخة الاحتياطية بنجاح!");
+  });
+  document.getElementById("ms-bk-import").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const obj = JSON.parse(rd.result);
+        Object.entries(obj).forEach(([k, v]) => localStorage.setItem(k, String(v)));
+        ptToast("تمت استعادة البيانات! جارٍ تحديث الصفحة...");
+        setTimeout(() => location.reload(), 900);
+      } catch(err) { ptToast("ملف النسخة الاحتياطية غير صالح."); }
+    };
+    rd.readAsText(f);
+  });
+
+  // Tabs inside Power Tools modal
+  document.querySelectorAll(".ms-pt-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".ms-pt-tab").forEach(b => b.classList.remove("ms-pt-active"));
+      btn.classList.add("ms-pt-active");
+      document.querySelectorAll(".ms-pt-pane").forEach(p => p.style.display = "none");
+      const target = document.getElementById("pt-" + btn.dataset.pt);
+      if (target) target.style.display = "block";
+    });
+  });
+
+  
+  // === ATS Power Tools ===
+  const INT_DATA = {
+    meal: [
+      ["كيف تفرّق بين المخرجات (Outputs) والنتائج (Outcomes) مع مثال ميداني؟", "المخرجات هي الأنشطة المباشرة القابلة للعد مثل (توزيع 500 سلة غذائية)، أما النتائج فهي الأثر أو التغيير الحاصل لدى المستفيدين مثل (تحسّن مؤشر الأمن الغذائي للأسر بنسبة 30%)."],
+      ["كيف تتعامل مع شكوى مستفيد عبر نظام FCRM بحساسية وسرية؟", "توثيق الشكوى فوراً بدون أحكام، ضمان السرية التامة لبيانات المشتكي، تصنيفها حسب الخطورة، إحالتها للجهة المختصة خلال 24-48 ساعة، ثم إغلاق الحلقة بإبلاغ المستفيد بالرد."],
+      ["كيف تضمن جودة البيانات الميدانية المجمّعة عبر Kobo أو Excel؟", "وضع قيود تحقق داخل النموذج (Skip Logic & Validation)، مراجعة يومية للبيانات الشاذة، إجراء اتصالات تحقق عشوائية (Back-checks) بنسبة 10%، وتدريب الباحثين قبل النزول الميداني."],
+      ["ما خطواتك عند تأخر تنفيذ نشاط مشروع بسبب ظروف طارئة؟", "تقييم الأثر على الجدول الزمني والميزانية، إعداد خطة بديلة (Mitigation Plan)، إبلاغ مدير المشروع والمانح مبكراً بشفافية، وطلب تمديد بدون تكلفة (NCE) عند الحاجة."],
+      ["لماذا يجب أن نختارك لهذه الوظيفة؟", "أجمع بين الخبرة الميدانية المباشرة، القدرة على تحليل البيانات والتقارير بدقة عالية، والعمل بكفاءة تحت الضغط مع التزام تام بمعايير الحماية والمساءلة الإنسانية."]
+    ],
+    finance: [
+      ["كيف تتعامل مع وجود انحراف في الميزانية (Budget Variance) يتجاوز 10%؟", "تحليل سبب الانحراف (سعر صرف، تغير أسعار السوق، أو تأخر صرف)، إعداد مذكرة تبرير لمدير المشروع، ومراجعة إمكانية المناقلة المالية وفق سياسة المانح."],
+      ["ما المستندات الأساسية المطلوبة قبل صرف أي دفعة لمورد؟", "طلب شراء معتمد، 3 عروض أسعار ومحضر تحليل وترسية (CBA)، أمر شراء (PO)، محضر استلام وفحص (GRN)، وفاتورة ضريبية/رسمية مطابقة."],
+      ["كيف تضمن الامتثال المالي أثناء التدقيق الخارجي (Audit)؟", "أرشفة إلكترونية وورقية متسلسلة لكل قيد مع مستنداته المؤيدة، مطابقة بنكية شهرية، وفصل المهام بين من يطلب الشراء ومن يعتمد الصرف."]
+    ],
+    health: [
+      ["كيف ترتّب أولوياتك عند استقبال عدة حالات طارئة في نفس الوقت؟", "تطبيق نظام الفرز الطبي (Triage) فوراً حسب تهديد الحياة، التواصل الواضح مع الفريق الطبي، وتوثيق العلامات الحيوية والتدخلات بدقة."],
+      ["كيف تتعامل مع مريض أو مرافق غاضب في نقطة طبية مزدحمة؟", "الهدوء والاستماع الفعال دون مقاطعة، إظهار التعاطف، شرح الإجراءات والوقت المتوقع بوضوح، وتأمين سلامة الطاقم والمرضى."]
+    ],
+    edu: [
+      ["كيف تتعامل مع تفاوت المستويات الدراسية داخل نفس الصف أو المجموعة؟", "تطبيق التعليم المتمايز عبر تقسيم الأنشطة لمستويات متدرجة، استخدام التعلم بالأقران، وتقديم تغذية راجعة فردية محفّزة لكل طالب."],
+      ["كيف تحافظ على تفاعل الطلاب في بيئة تعليمية محدودة الإمكانيات؟", "الاعتماد على التعلم النشط، الألعاب التعليمية البسيطة، ربط الدرس بواقع الطالب اليومي، وإشراك الطلاب في القيادة الصفية."]
+    ],
+    hr: [
+      ["كيف تضمن النزاهة والشفافية في عملية التوظيف والفرز؟", "وضع معايير تقييم مكتوبة ومعتمدة قبل الإعلان، فرز السير الذاتية بمصفوفة نقاط موضوعية، وإجراء مقابلات بلجنة متعددة الأعضاء مع توثيق الدرجات."],
+      ["كيف تعالج نزاعاً مهنياً بين موظفين داخل نفس الفريق؟", "الاستماع لكل طرف على حدة بحيادية، تحديد سبب الخلاف المهني لا الشخصي، عقد جلسة حوار بنّاء للاتفاق على حل عملي واضح، والمتابعة لاحقاً."]
+    ]
+  };
+  let intIdx = 0, intSec = 90, intTimerId = null;
+  function renderInt() {
+    const tr = document.getElementById("ms-int-track").value;
+    const arr = INT_DATA[tr] || INT_DATA.meal;
+    if (intIdx >= arr.length) intIdx = 0;
+    if (intIdx < 0) intIdx = arr.length - 1;
+    document.getElementById("ms-int-num").textContent = `السؤال ${intIdx + 1} من ${arr.length}`;
+    document.getElementById("ms-int-q").textContent = arr[intIdx][0];
+    const ans = document.getElementById("ms-int-a");
+    ans.textContent = "💡 الإجابة النموذجية: " + arr[intIdx][1];
+    ans.style.display = "none";
+  }
+  function updateTimerDisp() {
+    const m = String(Math.floor(intSec / 60)).padStart(2, "0");
+    const s = String(intSec % 60).padStart(2, "0");
+    document.getElementById("ms-int-timer").textContent = `⏱ ${m}:${s}`;
+  }
+  document.getElementById("ms-int-track").addEventListener("change", () => { intIdx = 0; renderInt(); });
+  document.getElementById("ms-int-next").addEventListener("click", () => { intIdx++; renderInt(); });
+  document.getElementById("ms-int-prev").addEventListener("click", () => { intIdx--; renderInt(); });
+  document.getElementById("ms-int-toggle-a").addEventListener("click", () => {
+    const a = document.getElementById("ms-int-a");
+    a.style.display = a.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("ms-int-speak").addEventListener("click", () => speakText(document.getElementById("ms-int-q").textContent));
+  document.getElementById("ms-int-start").addEventListener("click", () => {
+    if (intTimerId) { clearInterval(intTimerId); intTimerId = null; document.getElementById("ms-int-start").textContent = "▶ مؤقت"; return; }
+    document.getElementById("ms-int-start").textContent = "⏸ إيقاف";
+    intTimerId = setInterval(() => {
+      if (intSec > 0) { intSec--; updateTimerDisp(); }
+      else { clearInterval(intTimerId); intTimerId = null; document.getElementById("ms-int-start").textContent = "▶ مؤقت"; }
+    }, 1000);
+  });
+  document.getElementById("ms-int-reset").addEventListener("click", () => { clearInterval(intTimerId); intTimerId = null; intSec = 90; updateTimerDisp(); document.getElementById("ms-int-start").textContent = "▶ مؤقت"; });
+  renderInt();
+
+  // Email generator
+  document.getElementById("ms-em-gen").addEventListener("click", () => {
+    const role = document.getElementById("ms-em-role").value.trim() || "Project Coordinator";
+    const org = document.getElementById("ms-em-org").value.trim() || "your esteemed organization";
+    const name = document.getElementById("ms-em-name").value.trim() || "المتقدم للوظيفة";
+    const lang = document.getElementById("ms-em-lang").value;
+    const txt = lang === "en"
+      ? `Subject: Application for ${role} – ${name}\n\nDear Hiring Team at ${org},\n\nI am writing to express my strong interest in the ${role} position. With solid field experience, proven analytical and reporting skills, and full commitment to professional excellence, I am confident in my ability to add immediate value to your team.\n\nPlease find my ATS-compliant CV attached for your review. I would welcome the opportunity to discuss how my background aligns with your needs.\n\nBest regards,\n${name}`
+      : `الموضوع: التقدم لوظيفة ${role} — ${name}\n\nالسادة فريق التوظيف في ${org} المحترمين،\nتحية طيبة وبعد،\n\nأتقدم إليكم بطلب الترشح لشغل وظيفة (${role})، حيث أمتلك خبرة عملية وميدانية تؤهلني للمساهمة بفعالية في تحقيق أهداف فريقكم ومشاريعكم.\n\nمرفق لكم سيرتي الذاتية المتوافقة مع أنظمة التوظيف للاطلاع، ويسعدني التواصل معكم لتحديد موعد مقابلة.\n\nمع خالص التقدير،\n${name}`;
+    document.getElementById("ms-em-out").value = txt;
+  });
+  document.getElementById("ms-em-copy").addEventListener("click", () => copyStr(document.getElementById("ms-em-out").value, "تم نسخ رسالة الإيميل!"));
+
+  // WhatsApp CV generator
+  document.getElementById("ms-wa-gen").addEventListener("click", () => {
+    const name = document.getElementById("ms-wa-name").value.trim() || "الاسم الكامل";
+    const title = document.getElementById("ms-wa-title").value.trim() || "التخصص المهني";
+    const exp = document.getElementById("ms-wa-exp").value.trim() || "خبرة عملية";
+    const phone = document.getElementById("ms-wa-phone").value.trim() || "—";
+    const skills = document.getElementById("ms-wa-skills").value.trim() || "إدارة المشاريع، إعداد التقارير، Excel";
+    document.getElementById("ms-wa-out").value =
+`📌 *ملخص السيرة الذاتية*\n👤 *الاسم:* ${name}\n💼 *المسمى:* ${title}\n⏳ *الخبرة:* ${exp}\n🛠️ *أبرز المهارات:* ${skills}\n📱 *للتواصل:* ${phone}\n\n_(جاهز لإرسال السيرة الذاتية PDF الكاملة عند الطلب)_`;
+  });
+  document.getElementById("ms-wa-copy").addEventListener("click", () => copyStr(document.getElementById("ms-wa-out").value, "تم نسخ السيرة المختصرة لواتساب!"));
+
+})();
+</script>
+<!-- END MOSTAFA POWER TOOLS v2 -->
 
 </body>
 </html>

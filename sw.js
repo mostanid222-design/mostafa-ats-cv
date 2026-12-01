@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mostafa-ats-cv-v23';
+const CACHE_NAME = 'mostafa-ats-cv-v24';
 const CORE_ASSETS = ['./index.html', './ngo.html', './admin.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

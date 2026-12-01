@@ -4104,6 +4104,7 @@
   <button id="ms-voice-pill" type="button" class="ms-pill" title="الناطق الصوتي الذكي">
     <span>🔊</span><span id="ms-voice-lbl">ناطق</span>
   </button>
+  <button id="ms-tools-pill" type="button" class="ms-pill" title="أدوات إضافية ذكية"><span>✨</span><span>أدوات</span></button><button id="ms-share-pill" type="button" class="ms-pill" title="مشاركة المنصة عبر واتساب"><span>📤</span><span>مشاركة</span></button><button id="ms-backup-pill" type="button" class="ms-pill" title="نسخ احتياطي واستعادة بياناتك"><span>💾</span></button>
   <button id="ms-pwa-pill" type="button" class="ms-pill" title="حالة العمل بدون إنترنت وتثبيت التطبيق" style="display:none;">
     <span>📲</span><span id="ms-pwa-lbl">تثبيت بدون نت</span>
   </button>
@@ -4390,6 +4391,251 @@
 })();
 </script>
 <!-- END MOSTAFA UNIFIED SUITE WIDGET -->
+
+
+<!-- MOSTAFA POWER TOOLS v2 -->
+<style id="ms-pt-styles">
+  .ms-pt-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .ms-pt-tab { flex:1; background:rgba(255,255,255,.08); color:#e2e8f0; border:1px solid rgba(255,255,255,.15); border-radius:10px; padding:7px 10px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .ms-pt-tab.ms-pt-active { background:#38bdf8; color:#04131c; border-color:#38bdf8; }
+  #ms-pt-toast { position:fixed; bottom:70px; left:16px; z-index:99999; background:#062130; border:1.5px solid #38bdf8; color:#fff; padding:8px 14px; border-radius:12px; font-size:12.5px; font-weight:800; display:none; box-shadow:0 10px 25px rgba(0,0,0,.45); }
+</style>
+<div id="ms-pt-toast" class="ms-no-print"></div>
+
+<!-- Power Tools Modal -->
+<div id="ms-tools-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal" style="max-width:620px;">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">✨ أدوات إضافية — بوابة العمل المؤسسي</h3>
+      <button type="button" class="ms-close" data-pt-close="ms-tools-modal">✕</button>
+    </div>
+    
+<div class="ms-pt-tabs">
+  <button type="button" class="ms-pt-tab ms-pt-active" data-pt="ngo-sitrep">📋 تقرير توزيع يومي</button>
+  <button type="button" class="ms-pt-tab" data-pt="ngo-forms">📑 نماذج إدارية A4</button>
+  <button type="button" class="ms-pt-tab" data-pt="ngo-calc">📦 حاسبة الطرود</button>
+</div>
+
+<div id="pt-ngo-sitrep" class="ms-pt-pane">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+    <input id="ms-sr-org" class="ms-input" style="direction:rtl;" placeholder="اسم المؤسسة / المبادرة" />
+    <input id="ms-sr-loc" class="ms-input" style="direction:rtl;" placeholder="الموقع / المحافظة" />
+    <input id="ms-sr-type" class="ms-input" style="direction:rtl;" placeholder="نوع المساعدة (سلال غذائية، مياه...)" />
+    <input id="ms-sr-ben" type="number" class="ms-input" placeholder="عدد الأسر / المستفيدين" />
+    <input id="ms-sr-coord" class="ms-input" style="direction:rtl;" placeholder="اسم المنسق الميداني" />
+    <input id="ms-sr-date" type="date" class="ms-input" />
+  </div>
+  <textarea id="ms-sr-notes" rows="3" class="ms-input" style="direction:rtl;margin-bottom:8px;" placeholder="أبرز الملاحظات والتحديات الميدانية والتوصيات..."></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button type="button" class="ms-btn" id="ms-sr-word">📄 تنزيل تقرير Word</button>
+    <button type="button" class="ms-btn-sec" id="ms-sr-print">🖨️ طباعة / PDF</button>
+  </div>
+</div>
+
+<div id="pt-ngo-forms" class="ms-pt-pane" style="display:none;">
+  <select id="ms-fm-kind" class="ms-input" style="direction:rtl;margin-bottom:8px;">
+    <option value="volunteer">عقد تطوع ميداني رسمي</option>
+    <option value="handover">محضر استلام وتسليم عهدة / مساعدات</option>
+    <option value="delegation">كتاب تفويض رسمي</option>
+    <option value="attendance">كشف حضور ورشة / تدريب (جدول 15 صفاً)</option>
+  </select>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+    <input id="ms-fm-org" class="ms-input" style="direction:rtl;" placeholder="اسم المؤسسة" />
+    <input id="ms-fm-person" class="ms-input" style="direction:rtl;" placeholder="اسم الشخص / المستلم / عنوان الورشة" />
+    <input id="ms-fm-id" class="ms-input" placeholder="رقم الهوية (اختياري)" />
+    <input id="ms-fm-date" type="date" class="ms-input" />
+  </div>
+  <textarea id="ms-fm-details" rows="2" class="ms-input" style="direction:rtl;margin-bottom:8px;" placeholder="تفاصيل إضافية (المهام / الأصناف / المكان)..."></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button type="button" class="ms-btn" id="ms-fm-word">📄 تنزيل النموذج Word</button>
+    <button type="button" class="ms-btn-sec" id="ms-fm-print">🖨️ طباعة A4 / PDF</button>
+  </div>
+</div>
+
+<div id="pt-ngo-calc" class="ms-pt-pane" style="display:none;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+    <input id="ms-pc-fam" type="number" class="ms-input" value="200" placeholder="عدد الأسر المستفيدة" />
+    <input id="ms-pc-unit" type="number" class="ms-input" value="35" placeholder="تكلفة الطرد الواحد ($)" />
+    <input id="ms-pc-rate" type="number" step="0.01" class="ms-input" value="3.65" placeholder="سعر صرف الدولار (شيكل)" />
+    <input id="ms-pc-log" type="number" class="ms-input" value="7" placeholder="نسبة اللوجستيات والنقل (%)" />
+  </div>
+  <div id="ms-pc-res" style="background:rgba(255,255,255,.06);border-radius:12px;padding:12px;font-size:13px;line-height:1.8;margin-bottom:8px;"></div>
+  <button type="button" class="ms-btn" id="ms-pc-csv">📊 تصدير الجدول Excel / CSV</button>
+</div>
+
+  </div>
+</div>
+
+<!-- Backup / Restore Modal -->
+<div id="ms-backup-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">💾 النسخ الاحتياطي واستعادة البيانات</h3>
+      <button type="button" class="ms-close" data-pt-close="ms-backup-modal">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:#cbd5e1;margin:0 0 12px 0;">احفظ كل بياناتك المحفوظة في هذه المنصة بملف صغير على جوالك لاستعادتها لاحقاً على أي جهاز آخر.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="ms-btn" id="ms-bk-export">⬇ تنزيل نسخة احتياطية (.json)</button>
+      <label class="ms-btn-sec" style="cursor:pointer;">⬆ استعادة من ملف<input id="ms-bk-import" type="file" accept=".json" style="display:none;" /></label>
+    </div>
+  </div>
+</div>
+
+<script id="ms-power-tools-script">
+(function(){
+  if (window.__MS_POWER_TOOLS__) return;
+  window.__MS_POWER_TOOLS__ = true;
+  const LIVE_URL = "https://mostanid222-design.github.io/mostafa-ats-cv/ngo.html";
+  const PLATFORM_KEY = "ngo";
+  const PLATFORM_NAME = "بوابة العمل المؤسسي";
+
+  function ptToast(msg) {
+    const t = document.getElementById("ms-pt-toast");
+    if (!t) return;
+    t.textContent = msg; t.style.display = "block";
+    clearTimeout(t._id); t._id = setTimeout(() => { t.style.display = "none"; }, 2600);
+  }
+  function copyStr(txt, msg) {
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => ptToast(msg)).catch(() => fbCopy(txt, msg));
+    } else fbCopy(txt, msg);
+  }
+  function fbCopy(txt, msg) {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ptToast(msg); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  function speakText(text) {
+    if (!("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = /[\u0600-\u06FF]/.test(text) ? "ar-SA" : "en-US";
+    window.speechSynthesis.speak(u);
+  }
+
+  // Open/Close modals
+  document.getElementById("ms-tools-pill").addEventListener("click", () => document.getElementById("ms-tools-modal").classList.add("ms-open"));
+  document.getElementById("ms-backup-pill").addEventListener("click", () => document.getElementById("ms-backup-modal").classList.add("ms-open"));
+  document.querySelectorAll("[data-pt-close]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.ptClose).classList.remove("ms-open")));
+
+  // Smart Share button (WhatsApp + Clipboard)
+  document.getElementById("ms-share-pill").addEventListener("click", () => {
+    const msg = `جرب ${PLATFORM_NAME} — مجانية 100% وتعمل بدون إنترنت (إعداد مصطفى الشافعي):\n${LIVE_URL}`;
+    copyStr(msg, "تم نسخ رسالة المشاركة بالرابط الكامل!");
+    if (navigator.share) {
+      navigator.share({ title: PLATFORM_NAME, text: msg, url: LIVE_URL }).catch(()=>{});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+  });
+
+  // Backup Export & Import
+  document.getElementById("ms-bk-export").addEventListener("click", () => {
+    const dump = {};
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); dump[k] = localStorage.getItem(k); } } catch(e) {}
+    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `mostafa_${PLATFORM_KEY}_backup.json`; a.click();
+    ptToast("تم تنزيل النسخة الاحتياطية بنجاح!");
+  });
+  document.getElementById("ms-bk-import").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const obj = JSON.parse(rd.result);
+        Object.entries(obj).forEach(([k, v]) => localStorage.setItem(k, String(v)));
+        ptToast("تمت استعادة البيانات! جارٍ تحديث الصفحة...");
+        setTimeout(() => location.reload(), 900);
+      } catch(err) { ptToast("ملف النسخة الاحتياطية غير صالح."); }
+    };
+    rd.readAsText(f);
+  });
+
+  // Tabs inside Power Tools modal
+  document.querySelectorAll(".ms-pt-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".ms-pt-tab").forEach(b => b.classList.remove("ms-pt-active"));
+      btn.classList.add("ms-pt-active");
+      document.querySelectorAll(".ms-pt-pane").forEach(p => p.style.display = "none");
+      const target = document.getElementById("pt-" + btn.dataset.pt);
+      if (target) target.style.display = "block";
+    });
+  });
+
+  
+  // === NGO Power Tools ===
+  function openDocHtml(title, bodyHtml, asWord) {
+    const full = `<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:Arial,Tahoma,sans-serif;direction:rtl;padding:28px;color:#0f172a;line-height:1.8;}h1{color:#0b3b5b;border-bottom:2px solid #0ea5e9;padding-bottom:8px;font-size:20px;}table{width:100%;border-collapse:collapse;margin-top:14px;}th,td{border:1px solid #94a3b8;padding:8px;text-align:right;font-size:13px;}th{background:#e2e8f0;}</style></head><body>${bodyHtml}</body></html>`;
+    if (asWord) {
+      const blob = new Blob(['\ufeff', full], { type: 'application/msword' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = title + '.doc'; a.click();
+    } else {
+      const w = window.open('', '_blank'); if (w) { w.document.write(full); w.document.close(); setTimeout(() => w.print(), 300); }
+    }
+  }
+  function buildSitrepHtml() {
+    const org = document.getElementById("ms-sr-org").value.trim() || "المؤسسة / المبادرة";
+    const loc = document.getElementById("ms-sr-loc").value.trim() || "قطاع غزة";
+    const typ = document.getElementById("ms-sr-type").value.trim() || "مساعدات إغاثية";
+    const ben = document.getElementById("ms-sr-ben").value || "0";
+    const crd = document.getElementById("ms-sr-coord").value.trim() || "—";
+    const dt = document.getElementById("ms-sr-date").value || new Date().toISOString().slice(0,10);
+    const notes = document.getElementById("ms-sr-notes").value.trim() || "تم التنفيذ بسلاسة وفق المعايير الميدانية.";
+    return `<h1>تقرير التوزيع والنشاط الميداني اليومي (SitRep)</h1>
+      <table><tr><th>المؤسسة / المبادرة</th><td>${org}</td><th>التاريخ</th><td>${dt}</td></tr>
+      <tr><th>الموقع / المحافظة</th><td>${loc}</td><th>المنسق الميداني</th><td>${crd}</td></tr>
+      <tr><th>نوع المساعدة / النشاط</th><td>${typ}</td><th>عدد الأسر / المستفيدين</th><td><strong>${ben}</strong></td></tr></table>
+      <h3>الملاحظات والتحديات والتوصيات:</h3><p>${notes.replace(/\n/g, '<br>')}</p>
+      <p style="margin-top:36px;">توقيع المنسق الميداني: ___________________ &nbsp;&nbsp;&nbsp; اعتماد الإدارة: ___________________</p>`;
+  }
+  document.getElementById("ms-sr-word").addEventListener("click", () => openDocHtml("تقرير_توزيع_ميداني", buildSitrepHtml(), true));
+  document.getElementById("ms-sr-print").addEventListener("click", () => openDocHtml("تقرير التوزيع الميداني", buildSitrepHtml(), false));
+
+  function buildFormHtml() {
+    const kind = document.getElementById("ms-fm-kind").value;
+    const org = document.getElementById("ms-fm-org").value.trim() || "اسم المؤسسة";
+    const per = document.getElementById("ms-fm-person").value.trim() || "الاسم / العنوان";
+    const pid = document.getElementById("ms-fm-id").value.trim() || "___________";
+    const dt = document.getElementById("ms-fm-date").value || new Date().toISOString().slice(0,10);
+    const det = document.getElementById("ms-fm-details").value.trim() || "—";
+    if (kind === "volunteer") return `<h1>اتفاقية / عقد تطوع ميداني — ${org}</h1><p>التاريخ: ${dt}</p><p>تم الاتفاق بين <strong>${org}</strong> (الطرف الأول) والمتطوع/ة <strong>${per}</strong> هوية رقم (${pid}) (الطرف الثاني) على التطوع في المهام التالية: ${det}، مع الالتزام التام بمدونة السلوك وحماية المستفيدين وسرية البيانات.</p><p style="margin-top:40px;">توقيع الطرف الأول: ______________ &nbsp;&nbsp; توقيع المتطوع: ______________</p>`;
+    if (kind === "handover") return `<h1>محضر استلام وتسليم رسمي — ${org}</h1><p>التاريخ: ${dt}</p><p>أقرّ أنا <strong>${per}</strong> (هوية: ${pid}) باستلام العهدة / الأصناف التالية بحالة سليمة: ${det}.</p><p style="margin-top:40px;">توقيع المسلّم: ______________ &nbsp;&nbsp; توقيع المستلم: ______________</p>`;
+    if (kind === "delegation") return `<h1>كتاب تفويض رسمي — ${org}</h1><p>التاريخ: ${dt}</p><p>نفوض نحن إدارة <strong>${org}</strong> السيد/ة <strong>${per}</strong> (هوية: ${pid}) بتمثيلنا ومتابعة الإجراءات التالية: ${det}.</p><p style="margin-top:40px;">ختم وتوقيع المدير: ______________</p>`;
+    let rows = ""; for (let i = 1; i <= 15; i++) rows += `<tr><td>${i}</td><td></td><td></td><td></td><td></td></tr>`;
+    return `<h1>كشف حضور ورشة / تدريب — ${org}</h1><p>العنوان: <strong>${per}</strong> | التاريخ: ${dt} | ملاحظات: ${det}</p><table><tr><th>م</th><th>الاسم الرباعي</th><th>رقم الهوية</th><th>رقم الجوال</th><th>التوقيع</th></tr>${rows}</table>`;
+  }
+  document.getElementById("ms-fm-word").addEventListener("click", () => openDocHtml("نموذج_اداري_رسمي", buildFormHtml(), true));
+  document.getElementById("ms-fm-print").addEventListener("click", () => openDocHtml("نموذج إداري رسمي", buildFormHtml(), false));
+
+  function calcParcels() {
+    const f = Number(document.getElementById("ms-pc-fam").value) || 0;
+    const u = Number(document.getElementById("ms-pc-unit").value) || 0;
+    const r = Number(document.getElementById("ms-pc-rate").value) || 3.65;
+    const l = Number(document.getElementById("ms-pc-log").value) || 0;
+    const sub = f * u;
+    const logUsd = sub * (l / 100);
+    const totUsd = sub + logUsd;
+    const totIls = totUsd * r;
+    const perFam = f > 0 ? totUsd / f : 0;
+    document.getElementById("ms-pc-res").innerHTML =
+      `📦 تكلفة الطرود الصافية: <strong>$${sub.toFixed(2)}</strong><br>` +
+      `🚚 المصاريف اللوجستية (${l}%): <strong>$${logUsd.toFixed(2)}</strong><br>` +
+      `💵 الإجمالي بالدولار: <strong style="color:#7dd3fc;">$${totUsd.toFixed(2)}</strong><br>` +
+      `🪙 الإجمالي بالشيكل: <strong style="color:#fde68a;">₪${totIls.toFixed(2)}</strong> &nbsp;|&nbsp; تكلفة الأسرة الشاملة: <strong>$${perFam.toFixed(2)}</strong>`;
+    return { f, u, r, l, sub, logUsd, totUsd, totIls, perFam };
+  }
+  ["ms-pc-fam","ms-pc-unit","ms-pc-rate","ms-pc-log"].forEach(id => document.getElementById(id).addEventListener("input", calcParcels));
+  calcParcels();
+  document.getElementById("ms-pc-csv").addEventListener("click", () => {
+    const c = calcParcels();
+    const csv = '\uFEFFالبند,القيمة\nعدد الأسر,'+c.f+'\nتكلفة الطرد ($),'+c.u+'\nتكلفة الطرود ($),'+c.sub.toFixed(2)+'\nاللوجستيات ($),'+c.logUsd.toFixed(2)+'\nالإجمالي ($),'+c.totUsd.toFixed(2)+'\nالإجمالي (شيكل),'+c.totIls.toFixed(2);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'})); a.download = 'parcels_budget.csv'; a.click();
+  });
+
+})();
+</script>
+<!-- END MOSTAFA POWER TOOLS v2 -->
 
 </body>
 </html>
