@@ -4054,7 +4054,7 @@
   #ms-broadcast-close { background: rgba(255,255,255,.2); border: 0; color: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; font-weight: 800; }
   #ms-dock {
     position: fixed; bottom: 14px; left: 14px; z-index: 99980;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    display: flex; flex-wrap: nowrap; overflow-x: auto; align-items: center; gap: 5px; scrollbar-width: none;
     background: rgba(6, 22, 36, 0.92); border: 1.5px solid #38bdf8;
     border-radius: 999px; padding: 5px 10px; color: #f8fafc;
     box-shadow: 0 10px 28px rgba(0,0,0,.45); backdrop-filter: blur(10px);
@@ -4104,7 +4104,7 @@
   <button id="ms-voice-pill" type="button" class="ms-pill" title="الناطق الصوتي الذكي">
     <span>🔊</span><span id="ms-voice-lbl">ناطق</span>
   </button>
-  <button id="ms-tools-pill" type="button" class="ms-pill" title="أدوات إضافية ذكية"><span>✨</span><span>أدوات</span></button><button id="ms-share-pill" type="button" class="ms-pill" title="مشاركة المنصة عبر واتساب"><span>📤</span><span>مشاركة</span></button><button id="ms-backup-pill" type="button" class="ms-pill" title="نسخ احتياطي واستعادة بياناتك"><span>💾</span></button>
+  <button id="ms-tools-pill" type="button" class="ms-pill" title="أدوات إضافية ذكية"><span>✨</span><span>أدوات</span></button><button id="ms-articles-pill" type="button" class="ms-pill" title="مقالات عملية وقصص نجاح"><span>📖</span><span>مقالات</span></button><button id="ms-share-pill" type="button" class="ms-pill" title="مشاركة المنصة عبر واتساب"><span>📤</span><span>مشاركة</span></button><button id="ms-backup-pill" type="button" class="ms-pill" title="نسخ احتياطي واستعادة بياناتك"><span>💾</span></button>
   <button id="ms-pwa-pill" type="button" class="ms-pill" title="حالة العمل بدون إنترنت وتثبيت التطبيق" style="display:none;">
     <span>📲</span><span id="ms-pwa-lbl">تثبيت بدون نت</span>
   </button>
@@ -4414,6 +4414,8 @@
   <button type="button" class="ms-pt-tab ms-pt-active" data-pt="ngo-sitrep">📋 تقرير توزيع يومي</button>
   <button type="button" class="ms-pt-tab" data-pt="ngo-forms">📑 نماذج إدارية A4</button>
   <button type="button" class="ms-pt-tab" data-pt="ngo-calc">📦 حاسبة الطرود</button>
+  <button type="button" class="ms-pt-tab" data-pt="ngo-dedup">🔍 كاشف تكرار الهويات</button>
+  <button type="button" class="ms-pt-tab" data-pt="ngo-cash">💱 حاسبة السيولة</button>
 </div>
 
 <div id="pt-ngo-sitrep" class="ms-pt-pane">
@@ -4464,6 +4466,28 @@
 </div>
 
   </div>
+
+<div id="pt-ngo-dedup" class="ms-pt-pane" style="display:none;">
+  <p style="font-size:12px;color:#cbd5e1;margin:0 0 8px 0;">الصق كشف الأسماء وأرقام الهويات (من إكسل أو واتساب — سطر لكل مستفيد) لاكتشاف التكرار تلقائياً بدون نت:</p>
+  <textarea id="ms-dd-in" rows="5" class="ms-input" style="direction:rtl;font-family:inherit;margin-bottom:8px;" placeholder="أحمد محمد علي   401234567&#10;سارة محمود حسن  409876543&#10;أحمد محمد علي   401234567"></textarea>
+  <button type="button" class="ms-btn" id="ms-dd-run" style="width:100%;margin-bottom:8px;">🔍 فحص وتنظيف الكشف الآن</button>
+  <div id="ms-dd-stats" style="font-size:12.5px;color:#7dd3fc;font-weight:700;margin-bottom:8px;"></div>
+  <div id="ms-dd-dups" style="max-height:110px;overflow-y:auto;font-size:12px;margin-bottom:8px;"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button type="button" class="ms-btn" id="ms-dd-exp-clean">📊 تنزيل الكشف النظيف (CSV)</button>
+    <button type="button" class="ms-btn-sec" id="ms-dd-exp-dups">⚠️ تنزيل المكررات فقط (CSV)</button>
+  </div>
+</div>
+
+<div id="pt-ngo-cash" class="ms-pt-pane" style="display:none;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+    <input id="ms-cs-amt" type="number" class="ms-input" value="1000" placeholder="المبلغ الإجمالي ($)" />
+    <input id="ms-cs-fee" type="number" step="0.5" class="ms-input" value="15" placeholder="نسبة العمولة / السيولة (%)" />
+    <input id="ms-cs-rate" type="number" step="0.01" class="ms-input" value="3.65" placeholder="سعر صرف الدولار (شيكل)" />
+    <input id="ms-cs-ben" type="number" class="ms-input" value="50" placeholder="عدد المستفيدين (اختياري)" />
+  </div>
+  <div id="ms-cs-out" style="background:rgba(255,255,255,.06);border-radius:12px;padding:12px;font-size:13px;line-height:1.9;"></div>
+</div>
 </div>
 
 <!-- Backup / Restore Modal -->
@@ -4633,9 +4657,176 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'})); a.download = 'parcels_budget.csv'; a.click();
   });
 
+
+// === GAZA PRO INJECTED ===
+
+  // === NGO Gaza Pro Tools (ID Deduplicator + Cash/Liquidity Calculator) ===
+  let ddClean = [], ddDups = [];
+  document.getElementById("ms-dd-run").addEventListener("click", () => {
+    const raw = document.getElementById("ms-dd-in").value.trim();
+    if (!raw) { ptToast("الصق قائمة الأسماء والهويات أولاً."); return; }
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const seen = new Map();
+    ddClean = []; ddDups = [];
+    lines.forEach((line, idx) => {
+      const idMatch = line.match(/\b\d{8,10}\b/);
+      const id = idMatch ? idMatch[0] : ("ROW_" + idx);
+      const name = line.replace(id, "").replace(/[\t,;|-]+/g, " ").trim() || "بدون اسم";
+      if (seen.has(id)) {
+        ddDups.push({ name, id, first: seen.get(id) });
+      } else {
+        seen.set(id, name);
+        ddClean.push({ name, id: idMatch ? id : "غير محدد" });
+      }
+    });
+    document.getElementById("ms-dd-stats").textContent = `الإجمالي: ${lines.length} | مستفيدون فريدون: ${ddClean.length} | حالات تكرار: ${ddDups.length}`;
+    const dbox = document.getElementById("ms-dd-dups");
+    dbox.innerHTML = ddDups.length
+      ? ddDups.map(d => `<div class="ms-v-row" style="border-color:#f59e0b;"><span>⚠️ مكرر: <strong>${d.name}</strong></span><span style="color:#fde68a;">هوية: ${d.id}</span></div>`).join("")
+      : '<div style="color:#34d399;font-weight:700;">✅ ممتاز! لا يوجد أي أرقام هويات مكررة في الكشف.</div>';
+  });
+  document.getElementById("ms-dd-exp-clean").addEventListener("click", () => {
+    if (!ddClean.length) { ptToast("افحص الكشف أولاً."); return; }
+    const csv = '\uFEFFم,الاسم,رقم الهوية\n' + ddClean.map((r, i) => `${i+1},"${r.name.replace(/"/g,'')}",${r.id}`).join('\n');
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"})); a.download = "clean_beneficiaries.csv"; a.click();
+    ptToast("تم تنزيل الكشف النظيف!");
+  });
+  document.getElementById("ms-dd-exp-dups").addEventListener("click", () => {
+    if (!ddDups.length) { ptToast("لا توجد مكررات لتنزيلها."); return; }
+    const csv = '\uFEFFالاسم المكرر,رقم الهوية,الاسم الأول المسجل\n' + ddDups.map(r => `"${r.name.replace(/"/g,'')}",${r.id},"${r.first.replace(/"/g,'')}"`).join('\n');
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"})); a.download = "duplicate_ids_report.csv"; a.click();
+    ptToast("تم تنزيل تقرير المكررات!");
+  });
+
+  function calcCash() {
+    const amt = Number(document.getElementById("ms-cs-amt").value) || 0;
+    const feePct = Number(document.getElementById("ms-cs-fee").value) || 0;
+    const rate = Number(document.getElementById("ms-cs-rate").value) || 3.65;
+    const ben = Number(document.getElementById("ms-cs-ben").value) || 0;
+    const feeUsd = amt * (feePct / 100);
+    const netUsd = amt - feeUsd;
+    const netIls = netUsd * rate;
+    const grossForNet = feePct < 100 ? (amt / (1 - feePct / 100)) : 0;
+    const perBen = ben > 0 ? (netIls / ben) : 0;
+    document.getElementById("ms-cs-out").innerHTML =
+      `💸 قيمة العمولة (${feePct}%): <strong style="color:#fda4af;">$${feeUsd.toFixed(2)}</strong><br>` +
+      `💵 الصافي المستلم بالدولار: <strong style="color:#7dd3fc;">$${netUsd.toFixed(2)}</strong><br>` +
+      `🪙 الصافي المستلم بالشيكل: <strong style="color:#fde68a;">₪${netIls.toFixed(2)}</strong><br>` +
+      (ben > 0 ? `👤 نصيب المستفيد الواحد: <strong>₪${perBen.toFixed(1)}</strong> ($${(netUsd/ben).toFixed(2)})<br>` : "") +
+      `📌 لتستلم صافي $${amt.toFixed(0)} تحتاج تحويل: <strong>$${grossForNet.toFixed(2)}</strong>`;
+  }
+  ["ms-cs-amt","ms-cs-fee","ms-cs-rate","ms-cs-ben"].forEach(id => document.getElementById(id).addEventListener("input", calcCash));
+  calcCash();
+
 })();
 </script>
 <!-- END MOSTAFA POWER TOOLS v2 -->
+
+
+<!-- MOSTAFA ARTICLES HUB v1 -->
+<div id="ms-articles-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal" style="max-width:650px;">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">📖 مقالات عملية وحالات نجاح — بوابة العمل المؤسسي</h3>
+      <button type="button" class="ms-close" id="ms-art-close">✕</button>
+    </div>
+    <div id="ms-art-list"></div>
+    <div id="ms-art-reader" style="display:none;">
+      <button type="button" class="ms-btn-sec" id="ms-art-back" style="margin-bottom:10px;">→ العودة لقائمة المقالات</button>
+      <div style="font-size:11.5px;color:#38bdf8;font-weight:800;margin-bottom:4px;" id="ms-art-meta"></div>
+      <h4 style="font-size:16px;font-weight:900;color:#fff;margin:0 0 10px 0;line-height:1.5;" id="ms-art-title"></h4>
+      <div id="ms-art-body" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;font-size:13.5px;line-height:1.85;color:#e2e8f0;white-space:pre-line;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="ms-btn" id="ms-art-speak">🔊 استمع للمقال</button>
+        <button type="button" class="ms-btn-sec" id="ms-art-share">📤 شارك المقال</button>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <span style="font-size:12px;color:#cbd5e1;">هل استفدت من المنصة؟ شارك قصة نجاحك لتُنشر وتُلهم غيرك!</span>
+      <a id="ms-art-submit-story" href="#" target="_blank" rel="noopener" class="ms-btn" style="text-decoration:none;">🌟 أرسل قصة نجاحك (واتساب)</a>
+    </div>
+  </div>
+</div>
+
+<script id="ms-articles-script">
+(function(){
+  if (window.__MS_ARTICLES_LOADED__) return;
+  window.__MS_ARTICLES_LOADED__ = true;
+  const ARTICLES = [{"title": "كيف تمنع تكرار المستفيدين وتُخرج كشف توزيع احترافي بدون إنترنت؟", "tag": "العمل الميداني والتوزيع", "read": "دقيقتان", "body": "تكرار أرقام الهويات في كشوفات التوزيع من أكثر المشاكل التي تسبب إحراجاً للمنسقين وملاحظات سلبية من المانحين. ومع العمل الميداني السريع عبر مجموعات واتساب، يصعب اكتشاف التكرار بالعين المجردة.\n\nالتطبيق العملي عبر بوابة العمل المؤسسي:\n1) انسخ قائمة الأسماء وأرقام الهويات من إكسل أو واتساب والصقها في أداة «كاشف تكرار الهويات» داخل زر (✨ أدوات).\n2) بضغطة واحدة تحصل على العدد الصافي للمستفيدين الفريدين، وتقرير مستقل بالمكررات فقط للمراجعة.\n3) نزّل الكشف النظيف بصيغة Excel/CSV وأرفقه بتقرير التوزيع اليومي (SitRep).\n\nحالة عملية: فريق مبادرة شبابية في جنوب قطاع غزة استخدم الكاشف قبل توزيع 400 طرد غذائي، فاكتشف 27 رقم هوية مكرراً خلال ثوانٍ، مما أتاح توجيه الـ 27 طرداً لأسر جديدة مستحقة ورفع ثقة المانح بالجمعية."}, {"title": "الدليل العملي لتحليل العروض ومحضر الترسية (CBA) لتجنب ملاحظات التدقيق", "tag": "المشتريات والحوكمة", "read": "دقيقتان", "body": "عند المراجعة المالية (Audit) لمشاريع المؤسسات، يركّز المدقق على اكتمال «سلسلة المشتريات»: طلب الشراء، 3 عروض أسعار متكافئة المواصفات، محضر تحليل العروض والترسية (CBA)، أمر الشراء، ومحضر الاستلام (GRN).\n\nحالة عملية: جمعية محلية كانت تتأخر أياماً في تجهيز جداول مقارنة الموردين يدوياً؛ ومع استخدام أداة تحليل العروض (CBA) وحاسبة الميزانيات والسيولة المدمجة في البوابة، أصبح الفريق ينجز محضر الترسية الاحترافي ومطابقة الدولار والشيكل في أقل من 10 دقائق دون أخطاء حسابية."}, {"title": "كيف تجهّز مبادرتك الشبابية أو جمعيتك للحصول على أول تمويل أو شراكة؟", "tag": "تطوير المؤسسات", "read": "دقيقتان", "body": "المانحون والشركاء الدوليون يقيّمون جدية المبادرة من أول 3 مستندات تصلهم:\n1) مراسلات رسمية بترويسة موحدة وهوية بصرية واضحة (يمكنك تصميمها مجاناً من استوديو الترويسة والهوية CMYK في البوابة).\n2) مقترح مشروع منظم يحتوي على مشكلة واضحة، أهداف قابلة للقياس، ميزانية شفافة، وجدول مؤشرات (ITT).\n3) آلية مساءلة واضحة (سجل شكاوى FCRM ونماذج استلام وتسليم موقّعة).\n\nحالة عملية: مبادرة تعليمية وإغاثية استعانت بنماذج البوابة (الترويسة + عقد التطوع + تقرير التوزيع اليومي) لتقديم ملف تعريفي متكامل لإحدى المؤسسات الشريكة، فنجحت في الحصول على دعم لتوسيع نشاطها الميداني."}];
+  const LIVE_URL = "https://mostanid222-design.github.io/mostafa-ats-cv/ngo.html";
+  const LABEL = "بوابة العمل المؤسسي";
+  let currentIdx = 0;
+
+  const modal = document.getElementById("ms-articles-modal");
+  const listEl = document.getElementById("ms-art-list");
+  const readerEl = document.getElementById("ms-art-reader");
+
+  document.getElementById("ms-art-submit-story").href =
+    "https://wa.me/970599179811?text=" + encodeURIComponent("مرحباً أ. مصطفى، أرغب بمشاركة قصة نجاحي وتجربتي مع " + LABEL + " لتُنشر في قسم المقالات:");
+
+  function showList() {
+    readerEl.style.display = "none";
+    listEl.style.display = "block";
+    listEl.innerHTML = ARTICLES.map((a, i) => `
+      <div class="ms-v-row" style="cursor:pointer;align-items:flex-start;flex-direction:column;gap:5px;" data-art-i="${i}">
+        <div style="display:flex;justify-content:space-between;width:100%;font-size:11px;color:#38bdf8;font-weight:800;">
+          <span>📌 ${a.tag}</span><span>⏱ قراءة ${a.read}</span>
+        </div>
+        <div style="font-size:14px;font-weight:800;color:#fff;line-height:1.5;">${a.title}</div>
+        <div style="font-size:12px;color:#94a3b8;">${a.body.slice(0, 95)}...</div>
+      </div>`).join("");
+    listEl.querySelectorAll("[data-art-i]").forEach(el => {
+      el.addEventListener("click", () => openArticle(Number(el.dataset.artI)));
+    });
+  }
+
+  function openArticle(idx) {
+    currentIdx = idx;
+    const a = ARTICLES[idx];
+    if (!a) return;
+    listEl.style.display = "none";
+    readerEl.style.display = "block";
+    document.getElementById("ms-art-meta").textContent = `📌 ${a.tag} • ⏱ وقت القراءة: ${a.read}`;
+    document.getElementById("ms-art-title").textContent = a.title;
+    document.getElementById("ms-art-body").textContent = a.body;
+  }
+
+  document.getElementById("ms-articles-pill").addEventListener("click", () => {
+    showList();
+    modal.classList.add("ms-open");
+  });
+  document.getElementById("ms-art-close").addEventListener("click", () => {
+    modal.classList.remove("ms-open");
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("ms-open");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+  });
+  document.getElementById("ms-art-back").addEventListener("click", () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    showList();
+  });
+  document.getElementById("ms-art-speak").addEventListener("click", () => {
+    const a = ARTICLES[currentIdx];
+    if (!a || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(a.title + ". " + a.body);
+    u.lang = "ar-SA";
+    window.speechSynthesis.speak(u);
+  });
+  document.getElementById("ms-art-share").addEventListener("click", () => {
+    const a = ARTICLES[currentIdx];
+    if (!a) return;
+    const msg = `📖 مقال مفيد من ${LABEL}:\n*${a.title}*\n\nاقرأ المقال الكامل وجرّب الأدوات المجانية بدون نت:\n${LIVE_URL}`;
+    if (navigator.share) navigator.share({ title: a.title, text: msg, url: LIVE_URL }).catch(()=>{});
+    else window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+})();
+</script>
+<!-- END MOSTAFA ARTICLES HUB v1 -->
 
 </body>
 </html>

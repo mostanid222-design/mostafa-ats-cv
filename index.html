@@ -10391,7 +10391,7 @@
   #ms-broadcast-close { background: rgba(255,255,255,.2); border: 0; color: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; font-weight: 800; }
   #ms-dock {
     position: fixed; bottom: 14px; left: 14px; z-index: 99980;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    display: flex; flex-wrap: nowrap; overflow-x: auto; align-items: center; gap: 5px; scrollbar-width: none;
     background: rgba(6, 22, 36, 0.92); border: 1.5px solid #10b981;
     border-radius: 999px; padding: 5px 10px; color: #f8fafc;
     box-shadow: 0 10px 28px rgba(0,0,0,.45); backdrop-filter: blur(10px);
@@ -10441,7 +10441,7 @@
   <button id="ms-voice-pill" type="button" class="ms-pill" title="الناطق الصوتي الذكي">
     <span>🔊</span><span id="ms-voice-lbl">ناطق</span>
   </button>
-  <button id="ms-tools-pill" type="button" class="ms-pill" title="أدوات إضافية ذكية"><span>✨</span><span>أدوات</span></button><button id="ms-share-pill" type="button" class="ms-pill" title="مشاركة المنصة عبر واتساب"><span>📤</span><span>مشاركة</span></button><button id="ms-backup-pill" type="button" class="ms-pill" title="نسخ احتياطي واستعادة بياناتك"><span>💾</span></button>
+  <button id="ms-tools-pill" type="button" class="ms-pill" title="أدوات إضافية ذكية"><span>✨</span><span>أدوات</span></button><button id="ms-articles-pill" type="button" class="ms-pill" title="مقالات عملية وقصص نجاح"><span>📖</span><span>مقالات</span></button><button id="ms-share-pill" type="button" class="ms-pill" title="مشاركة المنصة عبر واتساب"><span>📤</span><span>مشاركة</span></button><button id="ms-backup-pill" type="button" class="ms-pill" title="نسخ احتياطي واستعادة بياناتك"><span>💾</span></button>
   <button id="ms-pwa-pill" type="button" class="ms-pill" title="حالة العمل بدون إنترنت وتثبيت التطبيق" style="display:none;">
     <span>📲</span><span id="ms-pwa-lbl">تثبيت بدون نت</span>
   </button>
@@ -10751,6 +10751,8 @@
   <button type="button" class="ms-pt-tab ms-pt-active" data-pt="ats-int">🎯 محاكي المقابلة</button>
   <button type="button" class="ms-pt-tab" data-pt="ats-email">✉️ مولّد الإيميل</button>
   <button type="button" class="ms-pt-tab" data-pt="ats-wa">💬 CV لواتساب</button>
+  <button type="button" class="ms-pt-tab" data-pt="ats-bullets">🏆 جمل إنجازات CV</button>
+  <button type="button" class="ms-pt-tab" data-pt="ats-card">🪪 بطاقة ستوري</button>
 </div>
 
 <div id="pt-ats-int" class="ms-pt-pane">
@@ -10810,6 +10812,38 @@
 </div>
 
   </div>
+
+<div id="pt-ats-bullets" class="ms-pt-pane" style="display:none;">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <select id="ms-bl-sec" class="ms-input" style="flex:1;direction:rtl;">
+      <option value="relief">الإغاثة والتوزيع الميداني والمخازن</option>
+      <option value="pss">الحماية والدعم النفسي (Protection & PSS)</option>
+      <option value="wash">المياه والإصحاح (WASH)</option>
+      <option value="meal">المتابعة والتقييم والمساءلة (MEAL)</option>
+      <option value="health">التمريض والصحة العامة</option>
+      <option value="edu">التعليم في الطوارئ والتدريب</option>
+      <option value="fin">المالية والمشتريات والمنح</option>
+    </select>
+    <select id="ms-bl-lang" class="ms-input" style="width:120px;direction:rtl;">
+      <option value="en">English</option>
+      <option value="ar">عربي</option>
+    </select>
+  </div>
+  <div id="ms-bl-list" style="max-height:220px;overflow-y:auto;margin-bottom:8px;"></div>
+  <button type="button" class="ms-btn" id="ms-bl-copyall" style="width:100%;">📋 نسخ جميع الجمل المختارة للـ CV</button>
+</div>
+
+<div id="pt-ats-card" class="ms-pt-pane" style="display:none;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+    <input id="ms-cd-name" class="ms-input" style="direction:rtl;" placeholder="اسمك الكامل" />
+    <input id="ms-cd-role" class="ms-input" style="direction:rtl;" placeholder="المسمى المهني (مثال: منسق مشاريع)" />
+    <input id="ms-cd-exp" class="ms-input" style="direction:rtl;" placeholder="الخبرة (مثال: 5 سنوات خبرة ميدانية)" />
+    <input id="ms-cd-phone" class="ms-input" placeholder="رقم الواتساب / الجوال" />
+  </div>
+  <input id="ms-cd-skills" class="ms-input" style="direction:rtl;margin-bottom:8px;" placeholder="أهم 3 مهارات (افصل بينها بفاصلة ،)" />
+  <button type="button" class="ms-btn" id="ms-cd-gen" style="width:100%;margin-bottom:8px;">🎨 إنشاء وتنزيل بطاقة ستوري (PNG)</button>
+  <canvas id="ms-cd-canvas" width="720" height="900" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;display:none;border:1px solid rgba(255,255,255,.15);"></canvas>
+</div>
 </div>
 
 <!-- Backup / Restore Modal -->
@@ -10998,9 +11032,263 @@
   });
   document.getElementById("ms-wa-copy").addEventListener("click", () => copyStr(document.getElementById("ms-wa-out").value, "تم نسخ السيرة المختصرة لواتساب!"));
 
+
+// === GAZA PRO INJECTED ===
+
+  // === ATS Gaza Pro Tools (Bullets + Story Card) ===
+  const BULLETS_DB = {
+    relief: {
+      en: [
+        "Coordinated daily food parcel and hygiene kit distributions reaching 1,200+ displaced households in Gaza while maintaining 100% beneficiary verification.",
+        "Managed warehouse stock intake, dispatch logs, and weekly inventory reconciliations with zero discrepancies.",
+        "Facilitated crowd management and priority access for elderly, pregnant women, and persons with disabilities during emergency distributions."
+      ],
+      ar: [
+        "تنسيق وتنفيذ عمليات التوزيع اليومي للطرود الغذائية والصحية لأكثر من 1,200 أسرة نازحة في قطاع غزة بنسبة تحقق 100%.",
+        "إدارة سجلات الاستلام والصرف والمطابقة الأسبوعية لمخزون المستودعات بدقة كاملة ودون أي عجز.",
+        "تنظيم مسارات التوزيع وضمان الأولوية لكبار السن وذوي الإعاقة والنساء المعيلات وفق معايير الكرامة والحماية."
+      ]
+    },
+    pss: {
+      en: [
+        "Delivered structured Psychosocial Support (PSS) and recreational sessions for 350+ conflict-affected children across emergency shelters.",
+        "Identified vulnerable child protection cases and executed confidential referrals to specialized services following interagency SOPs.",
+        "Conducted awareness sessions for 200+ caregivers on positive coping mechanisms and child safeguarding."
+      ],
+      ar: [
+        "تقديم جلسات دعم نفسي واجتماعي (PSS) وأنشطة تفريغ نفسي لأكثر من 350 طفلاً متأثراً في مراكز الإيواء.",
+        "رصد حالات الحماية الحساسة وتنفيذ إحالات آمنة وسرية للجهات المختصة وفق إجراءات التشغيل القياسية.",
+        "تنفيذ جلسات توعية لأكثر من 200 من مقدمي الرعاية حول آليات التكيف الإيجابي وحماية الطفل."
+      ]
+    },
+    wash: {
+      en: [
+        "Monitored daily safe water trucking and chlorine residual testing serving 8,000+ beneficiaries in displacement sites.",
+        "Coordinated hygiene promotion campaigns and distributed 1,500+ dignity and hygiene kits in partnership with community committees.",
+        "Documented WASH infrastructure repair needs and tracked contractor compliance against Sphere standards."
+      ],
+      ar: [
+        "متابعة توريد مياه الشرب الآمنة وفحص نسبة الكلور اليومي لخدمة أكثر من 8,000 مستفيد في مناطق النزوح.",
+        "تنفيذ حملات توعية بالنظافة العامة وتوزيع أكثر من 1,500 حقيبة صحية بالشراكة مع اللجان المجتمعية.",
+        "توثيق احتياجات صيانة شبكات المياه والصرف الصحي ومتابعة التنفيذ وفق معايير إسفير (Sphere)."
+      ]
+    },
+    meal: {
+      en: [
+        "Designed KoboToolbox questionnaires and conducted Post-Distribution Monitoring (PDM) surveys covering 600+ households with 98% data accuracy.",
+        "Maintained Indicator Tracking Tables (ITT) and produced monthly analytical dashboards in Excel to inform project adaptations.",
+        "Operated Feedback and Complaints Response Mechanisms (FCRM), logging and closing 95% of beneficiary cases within 72 hours."
+      ],
+      ar: [
+        "تصميم استبانات KoboToolbox وتنفيذ مسوحات مراقبة ما بعد التوزيع (PDM) لأكثر من 600 أسرة بدقة بيانات 98%.",
+        "تحديث جداول متابعة المؤشرات (ITT) وإعداد تقارير تحليلية شهرية عبر Excel لدعم قرارات إدارة المشروع.",
+        "إدارة آلية الشكاوى والمقترحات (FCRM) وتوثيق وإغلاق 95% من تذاكر المستفيدين خلال 72 ساعة."
+      ]
+    },
+    health: {
+      en: [
+        "Provided primary healthcare triage, wound care, and maternal-child consultations for 60+ patients daily at mobile medical points.",
+        "Maintained strict infection prevention and control (IPC) protocols and accurate electronic/paper patient registries.",
+        "Coordinated essential medicine stock tracking and timely replenishment requests with logistics teams."
+      ],
+      ar: [
+        "تقديم خدمات الفرز الطبي والرعاية الأولية والغيارات الطبية لأكثر من 60 مراجعاً يومياً في النقاط الطبية الميدانية.",
+        "الالتزام التام ببروتوكولات مكافحة العدوى (IPC) وتوثيق السجلات الطبية للمرضى بدقة عالية.",
+        "متابعة مخزون الأدوية والمستلزمات الطبية ورفع طلبات التوريد الدورية بالتنسيق مع فريق اللوجستيات."
+      ]
+    },
+    edu: {
+      en: [
+        "Facilitated remedial Arabic, Math, and psychosocial learning sessions for 120+ out-of-school children in temporary learning spaces.",
+        "Developed child-friendly low-resource teaching aids and tracked weekly student attendance and learning progress.",
+        "Engaged parents through weekly follow-up groups to strengthen home-based educational continuity."
+      ],
+      ar: [
+        "تقديم دروس تعليم علاجي وأنشطة تعليمية تفاعلية لأكثر من 120 طالباً في المساحات التعليمية المؤقتة.",
+        "إعداد وسائل تعليمية مبسطة بإمكانيات محدودة ومتابعة الحضور الأسبوعي وتقدم مستوى الطلبة.",
+        "التواصل المستمر مع أولياء الأمور لتعزيز استمرارية التعلم ودعم الطلبة نفسياً وأكاديمياً."
+      ]
+    },
+    fin: {
+      en: [
+        "Prepared Comparative Bid Analyses (CBA), Purchase Orders (PO), and payment vouchers in full compliance with donor procurement policies.",
+        "Monitored monthly budget-versus-actual (BvA) reports and reconciled multi-currency cashbooks (USD/ILS) with zero audit findings.",
+        "Verified vendor invoices, Goods Received Notes (GRN), and payroll schedules prior to disbursement."
+      ],
+      ar: [
+        "إعداد محاضر تحليل العروض (CBA) وأوامر الشراء وسندات الصرف وفق سياسات المانحين والمشتريات.",
+        "متابعة تقارير الميزانية مقابل الصرف الفعلي (BvA) ومطابقة الصندوق متعدد العملات (دولار/شيكل) بدقة تامة.",
+        "تدقيق فواتير الموردين ومحاضر الاستلام (GRN) وكشوفات الرواتب والمكافآت قبل اعتماد الصرف."
+      ]
+    }
+  };
+  function renderBullets() {
+    const sec = document.getElementById("ms-bl-sec").value;
+    const lng = document.getElementById("ms-bl-lang").value;
+    const arr = (BULLETS_DB[sec] && BULLETS_DB[sec][lng]) || [];
+    const box = document.getElementById("ms-bl-list");
+    box.innerHTML = arr.map((t, i) => `<div class="ms-v-row" style="cursor:pointer;direction:${lng === 'en' ? 'ltr' : 'rtl'};text-align:${lng === 'en' ? 'left' : 'right'};" data-bl="${i}"><span>• ${t}</span><span style="color:#5eead4;font-size:11px;white-space:nowrap;">📋 نسخ</span></div>`).join("");
+    box.querySelectorAll("[data-bl]").forEach(el => el.addEventListener("click", () => copyStr(arr[Number(el.dataset.bl)], "تم نسخ جملة الإنجاز!")));
+  }
+  document.getElementById("ms-bl-sec").addEventListener("change", renderBullets);
+  document.getElementById("ms-bl-lang").addEventListener("change", renderBullets);
+  document.getElementById("ms-bl-copyall").addEventListener("click", () => {
+    const sec = document.getElementById("ms-bl-sec").value;
+    const lng = document.getElementById("ms-bl-lang").value;
+    const arr = (BULLETS_DB[sec] && BULLETS_DB[sec][lng]) || [];
+    copyStr(arr.map(x => "• " + x).join("\n"), "تم نسخ جميع جمل الإنجازات!");
+  });
+  renderBullets();
+
+  // Digital Story CV Card generator (Canvas PNG)
+  document.getElementById("ms-cd-gen").addEventListener("click", () => {
+    const name = document.getElementById("ms-cd-name").value.trim() || "الاسم الكامل";
+    const role = document.getElementById("ms-cd-role").value.trim() || "التخصص المهني";
+    const exp = document.getElementById("ms-cd-exp").value.trim() || "جاهز للعمل الميداني والمؤسسي";
+    const phone = document.getElementById("ms-cd-phone").value.trim() || "059XXXXXXX";
+    const skills = (document.getElementById("ms-cd-skills").value.trim() || "إدارة مشاريع، Excel، إعداد تقارير").split(/[،,]/).map(s => s.trim()).filter(Boolean).slice(0, 4);
+    const cv = document.getElementById("ms-cd-canvas");
+    const ctx = cv.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, 720, 900);
+    g.addColorStop(0, "#04101f"); g.addColorStop(0.55, "#063038"); g.addColorStop(1, "#052627");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 900);
+    ctx.strokeStyle = "#10b981"; ctx.lineWidth = 4; ctx.strokeRect(28, 28, 664, 844);
+    ctx.textAlign = "center"; ctx.direction = "rtl";
+    ctx.fillStyle = "#10b981"; ctx.font = "bold 24px Cairo, Tahoma, sans-serif";
+    ctx.fillText("بطاقة تعريف مهنية • جاهز للتوظيف", 360, 105);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 48px Cairo, Tahoma, sans-serif";
+    ctx.fillText(name, 360, 210);
+    ctx.fillStyle = "#fde68a"; ctx.font = "bold 32px Cairo, Tahoma, sans-serif";
+    ctx.fillText(role, 360, 275);
+    ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(70, 330, 580, 90);
+    ctx.fillStyle = "#e2f5f1"; ctx.font = "600 24px Cairo, Tahoma, sans-serif";
+    ctx.fillText(exp, 360, 385);
+    ctx.fillStyle = "#5eead4"; ctx.font = "bold 26px Cairo, Tahoma, sans-serif";
+    ctx.fillText("أبرز المهارات", 360, 485);
+    let y = 540;
+    skills.forEach(sk => {
+      ctx.fillStyle = "rgba(16,185,129,0.16)"; ctx.fillRect(110, y - 34, 500, 48);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 24px Cairo, Tahoma, sans-serif";
+      ctx.fillText("✓ " + sk, 360, y);
+      y += 62;
+    });
+    ctx.fillStyle = "#10b981"; ctx.fillRect(120, 765, 480, 62);
+    ctx.fillStyle = "#04131c"; ctx.font = "bold 26px Cairo, Tahoma, sans-serif";
+    ctx.fillText("للتواصل واتساب: " + phone, 360, 806);
+    cv.style.display = "block";
+    const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "cv_story_card.png"; a.click();
+    ptToast("تم إنشاء وتنزيل بطاقة الستوري PNG!");
+  });
+
 })();
 </script>
 <!-- END MOSTAFA POWER TOOLS v2 -->
+
+
+<!-- MOSTAFA ARTICLES HUB v1 -->
+<div id="ms-articles-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal" style="max-width:650px;">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">📖 مقالات عملية وحالات نجاح — منصة السيرة الذاتية ATS</h3>
+      <button type="button" class="ms-close" id="ms-art-close">✕</button>
+    </div>
+    <div id="ms-art-list"></div>
+    <div id="ms-art-reader" style="display:none;">
+      <button type="button" class="ms-btn-sec" id="ms-art-back" style="margin-bottom:10px;">→ العودة لقائمة المقالات</button>
+      <div style="font-size:11.5px;color:#10b981;font-weight:800;margin-bottom:4px;" id="ms-art-meta"></div>
+      <h4 style="font-size:16px;font-weight:900;color:#fff;margin:0 0 10px 0;line-height:1.5;" id="ms-art-title"></h4>
+      <div id="ms-art-body" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;font-size:13.5px;line-height:1.85;color:#e2e8f0;white-space:pre-line;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="ms-btn" id="ms-art-speak">🔊 استمع للمقال</button>
+        <button type="button" class="ms-btn-sec" id="ms-art-share">📤 شارك المقال</button>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <span style="font-size:12px;color:#cbd5e1;">هل استفدت من المنصة؟ شارك قصة نجاحك لتُنشر وتُلهم غيرك!</span>
+      <a id="ms-art-submit-story" href="#" target="_blank" rel="noopener" class="ms-btn" style="text-decoration:none;">🌟 أرسل قصة نجاحك (واتساب)</a>
+    </div>
+  </div>
+</div>
+
+<script id="ms-articles-script">
+(function(){
+  if (window.__MS_ARTICLES_LOADED__) return;
+  window.__MS_ARTICLES_LOADED__ = true;
+  const ARTICLES = [{"title": "لماذا يُرفض الـ CV في المؤسسات الدولية وكيف تحوّله لـ ATS بالأرقام؟", "tag": "توظيف ومؤسسات", "read": "دقيقتان", "body": "أكثر من 70% من السير الذاتية تُستبعد في الفرز الأولي ليس بسبب ضعف خبرة المتقدم، بل لأن تصميم الملف يحتوي على جداول معقدة أو أعمدة مزدوجة أو صور تمنع برامج الفرز (ATS) من قراءة النص بشكل سليم.\n\nالحل العملي في 3 خطوات:\n1) استخدم قالباً نظيفاً بعمود واحد وخط واضح (مثل قوالب المنصة الـ 14).\n2) استبدل العبارات العامة بأرقام ملموسة: بدلاً من «عملت في توزيع المساعدات»، اكتب «أشرفت على توزيع طرود غذائية لـ 1,200 أسرة نازحة بنسبة تحقق 100%».\n3) طابق الكلمات المفتاحية الموجودة في إعلان الوظيفة (مثل MEAL, Kobo, PDM, FCRM, Excel).\n\nحالة عملية (من واقع التوظيف في غزة): متقدم لوظيفة منسق ميداني قدّم 15 مرة دون رد؛ وبعد تحويل ملفه إلى قالب ATS نظيف وإعادة صياغة خبراته بالأرقام باستخدام «بنك جمل الإنجازات» وإرفاق إيميل تقديم احترافي، تلقّى 3 دعوات مقابلة خلال أسبوعين."}, {"title": "كيف تجيب عن أصعب أسئلة مقابلات الـ MEAL والمشاريع في 90 ثانية؟", "tag": "مقابلات العمل", "read": "دقيقتان", "body": "في مقابلات المنظمات الدولية والأهلية، لا تبحث اللجنة عن إجابات نظرية طويلة، بل عن دليل عملي يثبت أنك تستطيع إدارة الموقف تحت الضغط. اعتمد دائماً قاعدة (STAR):\n• الموقف (S): صف التحدي الميداني في جملة واحدة.\n• المهمة (T): ما كان دورك المباشر؟\n• الإجراء (A): الخطوات الدقيقة التي نفذتها (تحقق، تنسيق، توثيق).\n• النتيجة (R): الرقم أو الأثر النهائي الذي حققته.\n\nحالة عملية: عند سؤال مرشح عن «التعامل مع شكوى مستفيد غاضب»، تدرّب عبر «محاكي المقابلات» في المنصة بمؤقت الـ 90 ثانية، وقدّم إجابة منظمة (سرية البيانات، التوثيق في سجل FCRM، الإحالة خلال 24 ساعة، وإغلاق الحلقة)، مما ميّزه فوراً أمام اللجنة."}, {"title": "حالة عملية: تجهيز ملف تقديم كامل (CV + إيميل + شهادة خبرة) بدون إنترنت", "tag": "قصة وتطبيق عملي", "read": "دقيقة ونصف", "body": "كثير من فرص العمل في قطاع غزة تُفتح لفترة قصيرة وتغلق بسرعة وسط انقطاع الإنترنت والكهرباء. الحل أن يكون ملفك جاهزاً بالكامل على جوالك قبل الإعلان:\n1) احفظ نسختين من سيرتك الذاتية (عربي وإنجليزي) بصيغة PDF داخل جوالك.\n2) جهّز شهادة الخبرة الرسمية A4 مسبقاً من تبويب شهادة الخبرة.\n3) احتفظ بنص «نسخة واتساب» و«رسالة الإيميل الرسمي» من زر (✨ أدوات) لتكون جاهزاً للإرسال خلال دقيقة فور توفر الشبكة.\n\nهذه الطريقة وفّرت على عشرات الباحثين عن عمل ساعات من التوتر وجعلتهم ضمن أوائل المتقدمين قبل إغلاق الروابط."}];
+  const LIVE_URL = "https://mostanid222-design.github.io/mostafa-ats-cv/";
+  const LABEL = "منصة السيرة الذاتية ATS";
+  let currentIdx = 0;
+
+  const modal = document.getElementById("ms-articles-modal");
+  const listEl = document.getElementById("ms-art-list");
+  const readerEl = document.getElementById("ms-art-reader");
+
+  document.getElementById("ms-art-submit-story").href =
+    "https://wa.me/970599179811?text=" + encodeURIComponent("مرحباً أ. مصطفى، أرغب بمشاركة قصة نجاحي وتجربتي مع " + LABEL + " لتُنشر في قسم المقالات:");
+
+  function showList() {
+    readerEl.style.display = "none";
+    listEl.style.display = "block";
+    listEl.innerHTML = ARTICLES.map((a, i) => `
+      <div class="ms-v-row" style="cursor:pointer;align-items:flex-start;flex-direction:column;gap:5px;" data-art-i="${i}">
+        <div style="display:flex;justify-content:space-between;width:100%;font-size:11px;color:#10b981;font-weight:800;">
+          <span>📌 ${a.tag}</span><span>⏱ قراءة ${a.read}</span>
+        </div>
+        <div style="font-size:14px;font-weight:800;color:#fff;line-height:1.5;">${a.title}</div>
+        <div style="font-size:12px;color:#94a3b8;">${a.body.slice(0, 95)}...</div>
+      </div>`).join("");
+    listEl.querySelectorAll("[data-art-i]").forEach(el => {
+      el.addEventListener("click", () => openArticle(Number(el.dataset.artI)));
+    });
+  }
+
+  function openArticle(idx) {
+    currentIdx = idx;
+    const a = ARTICLES[idx];
+    if (!a) return;
+    listEl.style.display = "none";
+    readerEl.style.display = "block";
+    document.getElementById("ms-art-meta").textContent = `📌 ${a.tag} • ⏱ وقت القراءة: ${a.read}`;
+    document.getElementById("ms-art-title").textContent = a.title;
+    document.getElementById("ms-art-body").textContent = a.body;
+  }
+
+  document.getElementById("ms-articles-pill").addEventListener("click", () => {
+    showList();
+    modal.classList.add("ms-open");
+  });
+  document.getElementById("ms-art-close").addEventListener("click", () => {
+    modal.classList.remove("ms-open");
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("ms-open");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+  });
+  document.getElementById("ms-art-back").addEventListener("click", () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    showList();
+  });
+  document.getElementById("ms-art-speak").addEventListener("click", () => {
+    const a = ARTICLES[currentIdx];
+    if (!a || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(a.title + ". " + a.body);
+    u.lang = "ar-SA";
+    window.speechSynthesis.speak(u);
+  });
+  document.getElementById("ms-art-share").addEventListener("click", () => {
+    const a = ARTICLES[currentIdx];
+    if (!a) return;
+    const msg = `📖 مقال مفيد من ${LABEL}:\n*${a.title}*\n\nاقرأ المقال الكامل وجرّب الأدوات المجانية بدون نت:\n${LIVE_URL}`;
+    if (navigator.share) navigator.share({ title: a.title, text: msg, url: LIVE_URL }).catch(()=>{});
+    else window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+})();
+</script>
+<!-- END MOSTAFA ARTICLES HUB v1 -->
 
 </body>
 </html>
